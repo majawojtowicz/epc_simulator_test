@@ -128,6 +128,7 @@ UE Bearer Mutation During Active Traffic2
     Run Keyword And Expect Error
     ...    *HTTPError*
     ...    Add Bearer    ${UE_1}    ${BEARER_DEFAULT}
+
 Attach Same UE Twice
     [Documentation]    Attaching the same UE twice should return an error.
     [Tags]    attach
