@@ -58,5 +58,8 @@ class EpcSimulatorLibrary:
     def stop_traffic(self, ue_id: int, bearer_id: int = None) -> dict:
         return self._delete(f"/ues/{ue_id}/bearers/{bearer_id}/traffic")
 
+    def stop_traffic(self, ue_id, bearer_id):
+        return self._delete(f"/ues/{ue_id}/bearers/{bearer_id}/traffic")
+
     def get_traffic_stats(self, ue_id, bearer_id):
         return self._get(f"/ues/{ue_id}/bearers/{bearer_id}/traffic")
