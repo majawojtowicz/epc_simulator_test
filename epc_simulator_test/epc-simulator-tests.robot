@@ -30,7 +30,7 @@ Reset Clears All UEs And Bearers
 
 Traffic Stats Reflect Started Transfer
     [Documentation]    After starting 50 Mbps traffic on the default bearer, the stats
-    ...                endpoint should report target_bps equal to 52 428 800.
+    ...                endpoint should report target_bps equal to 50000000.
     [Tags]    stats
     Attach UE    ${UE_1}
     Start Traffic    ${UE_1}    ${BEARER_DEFAULT}    protocol=udp    mbps=50
@@ -186,3 +186,7 @@ Traffic Duration Keeps Increasing
     ${stats_after}=    Get Traffic Stats    ${UE_1}    ${BEARER_DEFAULT}
     Should Be True    ${stats_after}[duration] > ${stats_before}[duration]
     Stop Traffic    ${UE_1}    ${BEARER_DEFAULT}
+
+Start Traffic With Speed Out Of Range
+    Attach UE    ${UE_1}
+    Run Keyword And Expect Error    *HTTPError*    Start Traffic    ${UE_1}    ${BEARER_DEFAULT}    protocol=udp    mbps=101
