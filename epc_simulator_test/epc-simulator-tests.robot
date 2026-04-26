@@ -1,8 +1,10 @@
 *** Settings ***
-Documentation    EPC Simulator — 4 test cases covering reset, showing traffic stats, attach/detach and adding bearer.
+Documentation    EPC Simulator — 21 test cases covering UE attach/detach, bearer management,
+...              traffic control (start/stop/stats) and boundary/error handling.
 Library          EpcSimulatorLibrary.py    base_url=http://localhost:8000
 Library          Collections
 Test Setup       Reset Simulator
+Test Teardown    Reset Simulator
 
 *** Variables ***
 ${UE_1}              1
@@ -51,7 +53,7 @@ Attach And Detach UE
 Add And Delete Bearer
     [Documentation]    A bearer can be added to an attached UE and then removed.
     ...                After deletion only the default bearer (9) should remain.
-    [Tags]    bearer
+    [Tags]    bearer    add    delete
     Attach UE    ${UE_1}
     Add Bearer    ${UE_1}    ${BEARER_1}
     ${ue_after_add}=    Get UE    ${UE_1}
@@ -65,7 +67,7 @@ Add And Delete Bearer
 Check Active Bearers For UE
     [Documentation]    After attach, UE should have only the default bearer (9).
     ...                After adding bearer 1, both bearers should be listed.
-    [Tags]    bearer
+    [Tags]    bearer    active
     Attach UE    ${UE_1}
     ${ue}=    Get UE    ${UE_1}
     Dictionary Should Contain Key      ${ue}[bearers]    9
@@ -76,12 +78,10 @@ Check Active Bearers For UE
     Dictionary Should Contain Key      ${ue}[bearers]    9
     Length Should Be    ${ue}[bearers]    2
 
-
-# Piotrek
 UE State Consistency After Multiple Operations
     [Documentation]    Sprawdza czy UE poprawnie utrzymuje stan po operacjach:
     ...                attach → add bearer → start traffic
-
+    [Tags]    state
     Attach UE    ${UE_1}
     Add Bearer    ${UE_1}    ${BEARER_1}
     Start Traffic    ${UE_1}    ${BEARER_1}    protocol=udp    mbps=10
@@ -95,13 +95,13 @@ UE State Consistency After Multiple Operations
 Get Nonexistent UE Should Fail
     [Documentation]    Sprawdza czy API poprawnie zwraca błąd
     ...                gdy próbujemy pobrać nieistniejące UE.
-
+    [Tags]    nonexistent
     Run Keyword And Expect Error    *HTTPError*    Get UE    999
 
 Traffic State Freezes After Stop
     [Documentation]    Sprawdza czy zatrzymanie traffic faktycznie zamraża jego stan:
     ...                duration i statystyki nie zmieniają się po STOP.
-
+    [Tags]    traffic    state
     Attach UE    ${UE_1}
     Start Traffic    ${UE_1}    ${BEARER_DEFAULT}    protocol=udp    mbps=10
 
@@ -115,12 +115,11 @@ Traffic State Freezes After Stop
 
     ${stats_after_wait}=    Get Traffic Stats    ${UE_1}    ${BEARER_DEFAULT}
 
-    # kluczowa weryfikacja: stan NIE powinien się zmieniać
     Should Be Equal    ${stats_after_stop}[duration]    ${stats_after_wait}[duration]
 
 UE Bearer Mutation During Active Traffic2
     [Documentation]    Sprawdza że system NIE pozwala modyfikować bearerów podczas aktywnego traffic
-
+    [Tags]     active    mutation
     Attach UE    ${UE_1}
     Add Bearer    ${UE_1}    ${BEARER_1}
     Start Traffic    ${UE_1}    ${BEARER_1}    protocol=udp    mbps=20
@@ -241,5 +240,7 @@ Traffic Duration Keeps Increasing
     Stop Traffic    ${UE_1}    ${BEARER_DEFAULT}
 
 Start Traffic With Speed Out Of Range
+    [Documentation]    Starting traffic with speed above the maximum (100 Mbps) should return an error.
+    [Tags]    traffic    boundary    error
     Attach UE    ${UE_1}
     Run Keyword And Expect Error    *HTTPError*    Start Traffic    ${UE_1}    ${BEARER_DEFAULT}    protocol=udp    mbps=101
