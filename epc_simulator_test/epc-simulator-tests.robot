@@ -71,3 +71,56 @@ Check Active Bearers For UE
     Dictionary Should Contain Key      ${ue}[bearers]    1
     Dictionary Should Contain Key      ${ue}[bearers]    9
     Length Should Be    ${ue}[bearers]    2
+
+
+# Piotrek
+UE State Consistency After Multiple Operations
+    [Documentation]    Sprawdza czy UE poprawnie utrzymuje stan po operacjach:
+    ...                attach → add bearer → start traffic
+
+    Attach UE    ${UE_1}
+    Add Bearer    ${UE_1}    ${BEARER_1}
+    Start Traffic    ${UE_1}    ${BEARER_1}    protocol=udp    mbps=10
+
+    ${ue}=    Get UE    ${UE_1}
+
+    Should Contain    ${ue}[bearers]    ${BEARER_DEFAULT}
+    Should Contain    ${ue}[bearers]    ${BEARER_1}
+    Length Should Be    ${ue}[bearers]    2
+
+Get Nonexistent UE Should Fail
+    [Documentation]    Sprawdza czy API poprawnie zwraca błąd
+    ...                gdy próbujemy pobrać nieistniejące UE.
+
+    Run Keyword And Expect Error    *HTTPError*    Get UE    999
+
+Traffic State Freezes After Stop
+    [Documentation]    Sprawdza czy zatrzymanie traffic faktycznie zamraża jego stan:
+    ...                duration i statystyki nie zmieniają się po STOP.
+
+    Attach UE    ${UE_1}
+    Start Traffic    ${UE_1}    ${BEARER_DEFAULT}    protocol=udp    mbps=10
+
+    ${stats_before}=    Get Traffic Stats    ${UE_1}    ${BEARER_DEFAULT}
+    Sleep    1s
+
+    Stop Traffic    ${UE_1}    ${BEARER_DEFAULT}
+
+    ${stats_after_stop}=    Get Traffic Stats    ${UE_1}    ${BEARER_DEFAULT}
+    Sleep    1s
+
+    ${stats_after_wait}=    Get Traffic Stats    ${UE_1}    ${BEARER_DEFAULT}
+
+    # kluczowa weryfikacja: stan NIE powinien się zmieniać
+    Should Be Equal    ${stats_after_stop}[duration]    ${stats_after_wait}[duration]
+
+UE Bearer Mutation During Active Traffic2
+    [Documentation]    Sprawdza że system NIE pozwala modyfikować bearerów podczas aktywnego traffic
+
+    Attach UE    ${UE_1}
+    Add Bearer    ${UE_1}    ${BEARER_1}
+    Start Traffic    ${UE_1}    ${BEARER_1}    protocol=udp    mbps=20
+
+    Run Keyword And Expect Error
+    ...    *HTTPError*
+    ...    Add Bearer    ${UE_1}    ${BEARER_DEFAULT}
