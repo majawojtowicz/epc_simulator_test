@@ -39,19 +39,65 @@
 <arg>0</arg>
 <doc>Verifies that the length of the given item is correct.</doc>
 <status status="PASS" start="2026-04-26T10:46:49.260697" elapsed="0.000532"/>
+<robot generator="Robot 7.4.2 (Python 3.12.6 on win32)" generated="2026-04-26T16:00:33.856259" rpa="false" schemaversion="5">
+<suite id="s1" name="Epc-Simulator-Tests" source="C:\Users\mysza\PycharmProjects\epc_simulator_test\epc_simulator_test\epc-simulator-tests.robot">
+<test id="s1-t1" name="Reset Clears All UEs And Bearers" line="19">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:33.955057" elapsed="0.026510"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:33.982100" elapsed="0.011479"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_2}</arg>
+<status status="PASS" start="2026-04-26T16:00:33.993579" elapsed="0.010431"/>
+</kw>
+<kw name="List Ues" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.009544" level="INFO">${before} = [1, 2]</msg>
+<var>${before}</var>
+<status status="PASS" start="2026-04-26T16:00:34.004590" elapsed="0.005494"/>
+</kw>
+<kw name="Length Should Be" owner="BuiltIn">
+<msg time="2026-04-26T16:00:34.010628" level="INFO">Length is 2.</msg>
+<arg>${before}</arg>
+<arg>2</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.010084" elapsed="0.000544"/>
+</kw>
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary">
+<status status="PASS" start="2026-04-26T16:00:34.010628" elapsed="0.015406"/>
+</kw>
+<kw name="List Ues" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.031619" level="INFO">${after} = []</msg>
+<var>${after}</var>
+<status status="PASS" start="2026-04-26T16:00:34.026552" elapsed="0.005067"/>
+</kw>
+<kw name="Length Should Be" owner="BuiltIn">
+<msg time="2026-04-26T16:00:34.032162" level="INFO">Length is 0.</msg>
+<arg>${after}</arg>
+<arg>0</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.032162" elapsed="0.000000"/>
 </kw>
 <doc>After attaching two UEs and triggering reset, the simulator
 should return to a default state with no UEs present.</doc>
 <tag>reset</tag>
 <status status="PASS" start="2026-04-26T10:46:49.120305" elapsed="0.141233"/>
+<status status="PASS" start="2026-04-26T16:00:33.954041" elapsed="0.078676"/>
 </test>
-<test id="s1-t2" name="Traffic Stats Reflect Started Transfer" line="27">
+<test id="s1-t2" name="Traffic Stats Reflect Started Transfer" line="31">
 <kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
 <status status="PASS" start="2026-04-26T10:46:49.262783" elapsed="0.009574"/>
 </kw>
 <kw name="Attach Ue" owner="EpcSimulatorLibrary">
 <arg>${UE_1}</arg>
 <status status="PASS" start="2026-04-26T10:46:49.272817" elapsed="0.025239"/>
+<status status="PASS" start="2026-04-26T16:00:34.033278" elapsed="0.005049"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.038327" elapsed="0.010626"/>
 </kw>
 <kw name="Start Traffic" owner="EpcSimulatorLibrary">
 <arg>${UE_1}</arg>
@@ -69,19 +115,32 @@ should return to a default state with no UEs present.</doc>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
 <msg time="2026-04-26T10:46:49.343603" level="INFO">Argument types are:
+<status status="PASS" start="2026-04-26T16:00:34.049486" elapsed="0.014831"/>
+</kw>
+<kw name="Get Traffic Stats" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.070920" level="INFO">${stats} = {'ue_id': 1, 'bearer_id': 9, 'protocol': 'udp', 'target_bps': 50000000, 'tx_bps': 4758683911, 'rx_bps': 4758683911, 'duration': 0.01050710678100586}</msg>
+<var>${stats}</var>
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.064837" elapsed="0.006083"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-04-26T16:00:34.071452" level="INFO">Argument types are:
 &lt;class 'int'&gt;
 &lt;class 'str'&gt;</msg>
 <arg>${stats}[target_bps]</arg>
 <arg>50000000</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
 <status status="PASS" start="2026-04-26T10:46:49.342993" elapsed="0.000710"/>
+<status status="PASS" start="2026-04-26T16:00:34.071452" elapsed="0.000000"/>
 </kw>
 <doc>After starting 50 Mbps traffic on the default bearer, the stats
-endpoint should report target_bps equal to 52 428 800.</doc>
+endpoint should report target_bps equal to 50000000.</doc>
 <tag>stats</tag>
 <status status="PASS" start="2026-04-26T10:46:49.262208" elapsed="0.081779"/>
+<status status="PASS" start="2026-04-26T16:00:34.032717" elapsed="0.039286"/>
 </test>
-<test id="s1-t3" name="Attach And Detach UE" line="36">
+<test id="s1-t3" name="Attach And Detach UE" line="40">
 <kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
 <status status="PASS" start="2026-04-26T10:46:49.345403" elapsed="0.019826"/>
 </kw>
@@ -93,6 +152,16 @@ endpoint should report target_bps equal to 52 428 800.</doc>
 <msg time="2026-04-26T10:46:49.393801" level="INFO">${list_after_attach} = [1]</msg>
 <var>${list_after_attach}</var>
 <status status="PASS" start="2026-04-26T10:46:49.384321" elapsed="0.009558"/>
+<status status="PASS" start="2026-04-26T16:00:34.072555" elapsed="0.010416"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.083680" elapsed="0.012294"/>
+</kw>
+<kw name="List Ues" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.103202" level="INFO">${list_after_attach} = [1]</msg>
+<var>${list_after_attach}</var>
+<status status="PASS" start="2026-04-26T16:00:34.096478" elapsed="0.006724"/>
 </kw>
 <kw name="Should Contain" owner="BuiltIn">
 <arg>${list_after_attach}</arg>
@@ -108,26 +177,43 @@ endpoint should report target_bps equal to 52 428 800.</doc>
 <msg time="2026-04-26T10:46:49.426200" level="INFO">${list_after_detach} = []</msg>
 <var>${list_after_detach}</var>
 <status status="PASS" start="2026-04-26T10:46:49.415715" elapsed="0.010540"/>
+<status status="PASS" start="2026-04-26T16:00:34.103202" elapsed="0.000557"/>
+</kw>
+<kw name="Detach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.104319" elapsed="0.010718"/>
+</kw>
+<kw name="List Ues" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.121116" level="INFO">${list_after_detach} = []</msg>
+<var>${list_after_detach}</var>
+<status status="PASS" start="2026-04-26T16:00:34.115557" elapsed="0.005559"/>
 </kw>
 <kw name="Should Not Contain" owner="BuiltIn">
 <arg>${list_after_detach}</arg>
 <arg>${1}</arg>
 <doc>Fails if ``container`` contains ``item`` one or more times.</doc>
 <status status="PASS" start="2026-04-26T10:46:49.426629" elapsed="0.000816"/>
+<status status="PASS" start="2026-04-26T16:00:34.121116" elapsed="0.000552"/>
 </kw>
 <doc>A UE can be attached and then successfully detached.
 After detach it must no longer appear in the UE list.</doc>
 <tag>attach</tag>
 <tag>detach</tag>
 <status status="PASS" start="2026-04-26T10:46:49.344708" elapsed="0.082971"/>
+<status status="PASS" start="2026-04-26T16:00:34.072003" elapsed="0.049665"/>
 </test>
-<test id="s1-t4" name="Add And Delete Bearer" line="47">
+<test id="s1-t4" name="Add And Delete Bearer" line="51">
 <kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
 <status status="PASS" start="2026-04-26T10:46:49.428561" elapsed="0.010577"/>
 </kw>
 <kw name="Attach Ue" owner="EpcSimulatorLibrary">
 <arg>${UE_1}</arg>
 <status status="PASS" start="2026-04-26T10:46:49.439630" elapsed="0.018572"/>
+<status status="PASS" start="2026-04-26T16:00:34.122768" elapsed="0.004481"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.127249" elapsed="0.010111"/>
 </kw>
 <kw name="Add Bearer" owner="EpcSimulatorLibrary">
 <arg>${UE_1}</arg>
@@ -139,12 +225,20 @@ After detach it must no longer appear in the UE list.</doc>
 <var>${ue_after_add}</var>
 <arg>${UE_1}</arg>
 <status status="PASS" start="2026-04-26T10:46:49.477991" elapsed="0.010330"/>
+<status status="PASS" start="2026-04-26T16:00:34.137360" elapsed="0.009906"/>
+</kw>
+<kw name="Get Ue" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.153732" level="INFO">${ue_after_add} = {'ue_id': 1, 'bearers': {'9': {'bearer_id': 9, 'protocol': None, 'target_bps': None, 'active': False}, '1': {'bearer_id': 1, 'protocol': None, 'target_bps': None, 'active': False}}, 'stats': {}}</msg>
+<var>${ue_after_add}</var>
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.147810" elapsed="0.005922"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${ue_after_add}[bearers]</arg>
 <arg>1</arg>
 <doc>Fails if ``key`` is not found from ``dictionary``.</doc>
 <status status="PASS" start="2026-04-26T10:46:49.488692" elapsed="0.000286"/>
+<status status="PASS" start="2026-04-26T16:00:34.153732" elapsed="0.000540"/>
 </kw>
 <kw name="Delete Bearer" owner="EpcSimulatorLibrary">
 <arg>${UE_1}</arg>
@@ -156,25 +250,35 @@ After detach it must no longer appear in the UE list.</doc>
 <var>${ue_after_del}</var>
 <arg>${UE_1}</arg>
 <status status="PASS" start="2026-04-26T10:46:49.509912" elapsed="0.010524"/>
+<status status="PASS" start="2026-04-26T16:00:34.154272" elapsed="0.012622"/>
+</kw>
+<kw name="Get Ue" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.172387" level="INFO">${ue_after_del} = {'ue_id': 1, 'bearers': {'9': {'bearer_id': 9, 'protocol': None, 'target_bps': None, 'active': False}}, 'stats': {}}</msg>
+<var>${ue_after_del}</var>
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.166894" elapsed="0.006033"/>
 </kw>
 <kw name="Dictionary Should Not Contain Key" owner="Collections">
 <arg>${ue_after_del}[bearers]</arg>
 <arg>1</arg>
 <doc>Fails if ``key`` is found from ``dictionary``.</doc>
 <status status="PASS" start="2026-04-26T10:46:49.520780" elapsed="0.000245"/>
+<status status="PASS" start="2026-04-26T16:00:34.172927" elapsed="0.000000"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${ue_after_del}[bearers]</arg>
 <arg>9</arg>
 <doc>Fails if ``key`` is not found from ``dictionary``.</doc>
 <status status="PASS" start="2026-04-26T10:46:49.521245" elapsed="0.000153"/>
+<status status="PASS" start="2026-04-26T16:00:34.173464" elapsed="0.000000"/>
 </kw>
 <doc>A bearer can be added to an attached UE and then removed.
 After deletion only the default bearer (9) should remain.</doc>
 <tag>bearer</tag>
 <status status="PASS" start="2026-04-26T10:46:49.428078" elapsed="0.093719"/>
+<status status="PASS" start="2026-04-26T16:00:34.122213" elapsed="0.051251"/>
 </test>
-<test id="s1-t5" name="Check Active Bearers For UE" line="61">
+<test id="s1-t5" name="Check Active Bearers For UE" line="65">
 <kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
 <status status="PASS" start="2026-04-26T10:46:49.522820" elapsed="0.019301"/>
 </kw>
@@ -187,6 +291,17 @@ After deletion only the default bearer (9) should remain.</doc>
 <var>${ue}</var>
 <arg>${UE_1}</arg>
 <status status="PASS" start="2026-04-26T10:46:49.564792" elapsed="0.011841"/>
+<status status="PASS" start="2026-04-26T16:00:34.174520" elapsed="0.011370"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.185890" elapsed="0.011926"/>
+</kw>
+<kw name="Get Ue" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.203240" level="INFO">${ue} = {'ue_id': 1, 'bearers': {'9': {'bearer_id': 9, 'protocol': None, 'target_bps': None, 'active': False}}, 'stats': {}}</msg>
+<var>${ue}</var>
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.198332" elapsed="0.004908"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${ue}[bearers]</arg>
@@ -200,6 +315,14 @@ After deletion only the default bearer (9) should remain.</doc>
 <arg>1</arg>
 <doc>Verifies that the length of the given item is correct.</doc>
 <status status="PASS" start="2026-04-26T10:46:49.577698" elapsed="0.000553"/>
+<status status="PASS" start="2026-04-26T16:00:34.203793" elapsed="0.000000"/>
+</kw>
+<kw name="Length Should Be" owner="BuiltIn">
+<msg time="2026-04-26T16:00:34.204346" level="INFO">Length is 1.</msg>
+<arg>${ue}[bearers]</arg>
+<arg>1</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.204346" elapsed="0.000000"/>
 </kw>
 <kw name="Add Bearer" owner="EpcSimulatorLibrary">
 <arg>${UE_1}</arg>
@@ -211,12 +334,20 @@ After deletion only the default bearer (9) should remain.</doc>
 <var>${ue}</var>
 <arg>${UE_1}</arg>
 <status status="PASS" start="2026-04-26T10:46:49.596302" elapsed="0.010725"/>
+<status status="PASS" start="2026-04-26T16:00:34.204877" elapsed="0.010810"/>
+</kw>
+<kw name="Get Ue" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.221881" level="INFO">${ue} = {'ue_id': 1, 'bearers': {'9': {'bearer_id': 9, 'protocol': None, 'target_bps': None, 'active': False}, '1': {'bearer_id': 1, 'protocol': None, 'target_bps': None, 'active': False}}, 'stats': {}}</msg>
+<var>${ue}</var>
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.215687" elapsed="0.006194"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${ue}[bearers]</arg>
 <arg>1</arg>
 <doc>Fails if ``key`` is not found from ``dictionary``.</doc>
 <status status="PASS" start="2026-04-26T10:46:49.607472" elapsed="0.000273"/>
+<status status="PASS" start="2026-04-26T16:00:34.222432" elapsed="0.000000"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${ue}[bearers]</arg>
@@ -230,6 +361,14 @@ After deletion only the default bearer (9) should remain.</doc>
 <arg>2</arg>
 <doc>Verifies that the length of the given item is correct.</doc>
 <status status="PASS" start="2026-04-26T10:46:49.608713" elapsed="0.000462"/>
+<status status="PASS" start="2026-04-26T16:00:34.222432" elapsed="0.000520"/>
+</kw>
+<kw name="Length Should Be" owner="BuiltIn">
+<msg time="2026-04-26T16:00:34.223486" level="INFO">Length is 2.</msg>
+<arg>${ue}[bearers]</arg>
+<arg>2</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.222952" elapsed="0.000534"/>
 </kw>
 <doc>After attach, UE should have only the default bearer (9).
 After adding bearer 1, both bearers should be listed.</doc>
@@ -243,6 +382,39 @@ After adding bearer 1, both bearers should be listed.</doc>
 <kw name="Attach Ue" owner="EpcSimulatorLibrary">
 <arg>${UE_1}</arg>
 <status status="PASS" start="2026-04-26T10:46:49.630132" elapsed="0.020702"/>
+<status status="PASS" start="2026-04-26T16:00:34.173993" elapsed="0.049493"/>
+</test>
+<test id="s1-t6" name="Attach Same UE Twice" line="79">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:34.224540" elapsed="0.009915"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.234957" elapsed="0.010842"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.252377" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: http://localhost:8000/ues</msg>
+<arg>${UE_1}</arg>
+<status status="FAIL" start="2026-04-26T16:00:34.246332" elapsed="0.007134">HTTPError: 400 Client Error: Bad Request for url: http://localhost:8000/ues</status>
+</kw>
+<arg>*HTTPError*</arg>
+<arg>Attach UE</arg>
+<arg>${UE_1}</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.246332" elapsed="0.007134"/>
+</kw>
+<doc>Attaching the same UE twice should return an error.</doc>
+<tag>attach</tag>
+<status status="PASS" start="2026-04-26T16:00:34.224017" elapsed="0.030016"/>
+</test>
+<test id="s1-t7" name="Add Same Bearer Twice" line="85">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:34.254554" elapsed="0.010728"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.265282" elapsed="0.010582"/>
 </kw>
 <kw name="Add Bearer" owner="EpcSimulatorLibrary">
 <arg>${UE_1}</arg>
@@ -250,6 +422,37 @@ After adding bearer 1, both bearers should be listed.</doc>
 <status status="PASS" start="2026-04-26T10:46:49.651174" elapsed="0.020958"/>
 </kw>
 <kw name="Start Traffic" owner="EpcSimulatorLibrary">
+<status status="PASS" start="2026-04-26T16:00:34.275864" elapsed="0.010870"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Add Bearer" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.292169" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: http://localhost:8000/ues/1/bearers</msg>
+<arg>${UE_1}</arg>
+<arg>${BEARER_1}</arg>
+<status status="FAIL" start="2026-04-26T16:00:34.287258" elapsed="0.005445">HTTPError: 400 Client Error: Bad Request for url: http://localhost:8000/ues/1/bearers</status>
+</kw>
+<arg>*HTTPError*</arg>
+<arg>Add Bearer</arg>
+<arg>${UE_1}</arg>
+<arg>${BEARER_1}</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.287258" elapsed="0.005445"/>
+</kw>
+<doc>Attaching the same Bearer twice should return an error.</doc>
+<tag>bearer</tag>
+<status status="PASS" start="2026-04-26T16:00:34.254554" elapsed="0.038694"/>
+</test>
+<test id="s1-t8" name="Start Traffic On Inactive Bearer" line="92">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:34.293790" elapsed="0.011397"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.305891" elapsed="0.010435"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Start Traffic" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.321871" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: http://localhost:8000/ues/1/bearers/1/traffic</msg>
 <arg>${UE_1}</arg>
 <arg>${BEARER_1}</arg>
 <arg>protocol=udp</arg>
@@ -312,6 +515,332 @@ gdy próbujemy pobrać nieistniejące UE.</doc>
 <kw name="Attach Ue" owner="EpcSimulatorLibrary">
 <arg>${UE_1}</arg>
 <status status="PASS" start="2026-04-26T10:46:49.771462" elapsed="0.018088"/>
+<status status="FAIL" start="2026-04-26T16:00:34.316854" elapsed="0.006019">HTTPError: 400 Client Error: Bad Request for url: http://localhost:8000/ues/1/bearers/1/traffic</status>
+</kw>
+<arg>*HTTPError*</arg>
+<arg>Start Traffic</arg>
+<arg>${UE_1}</arg>
+<arg>${BEARER_1}</arg>
+<arg>protocol=udp</arg>
+<arg>mbps=10</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.316854" elapsed="0.006019"/>
+</kw>
+<doc>Starting traffic on a bearer that is not added (inactive) to the UE
+should return an error.</doc>
+<tag>bearer</tag>
+<tag>traffic</tag>
+<status status="PASS" start="2026-04-26T16:00:34.293248" elapsed="0.030141"/>
+</test>
+<test id="s1-t9" name="Detach Not Attached UE" line="99">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:34.323942" elapsed="0.013041"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Detach Ue" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.342676" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: http://localhost:8000/ues/1</msg>
+<arg>${UE_1}</arg>
+<status status="FAIL" start="2026-04-26T16:00:34.338206" elapsed="0.004470">HTTPError: 400 Client Error: Bad Request for url: http://localhost:8000/ues/1</status>
+</kw>
+<arg>*HTTPError*</arg>
+<arg>Detach UE</arg>
+<arg>${UE_1}</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.337678" elapsed="0.005604"/>
+</kw>
+<doc>Trying to detach a UE that is not attached should return an error.</doc>
+<tag>detach</tag>
+<status status="PASS" start="2026-04-26T16:00:34.323389" elapsed="0.019893"/>
+</test>
+<test id="s1-t10" name="Multiple UEs And Bearers Traffic Stats" line="104">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:34.344886" elapsed="0.005827"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.351274" elapsed="0.010633"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_2}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.361907" elapsed="0.009553"/>
+</kw>
+<kw name="Add Bearer" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<arg>${BEARER_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.372011" elapsed="0.009784"/>
+</kw>
+<kw name="Add Bearer" owner="EpcSimulatorLibrary">
+<arg>${UE_2}</arg>
+<arg>${BEARER_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.382303" elapsed="0.010101"/>
+</kw>
+<kw name="Start Traffic" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<arg>protocol=udp</arg>
+<arg>mbps=10</arg>
+<status status="PASS" start="2026-04-26T16:00:34.392993" elapsed="0.014860"/>
+</kw>
+<kw name="Start Traffic" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<arg>${BEARER_1}</arg>
+<arg>protocol=udp</arg>
+<arg>mbps=20</arg>
+<status status="PASS" start="2026-04-26T16:00:34.408356" elapsed="0.019290"/>
+</kw>
+<kw name="Start Traffic" owner="EpcSimulatorLibrary">
+<arg>${UE_2}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<arg>protocol=udp</arg>
+<arg>mbps=30</arg>
+<status status="PASS" start="2026-04-26T16:00:34.428283" elapsed="0.016367"/>
+</kw>
+<kw name="Start Traffic" owner="EpcSimulatorLibrary">
+<arg>${UE_2}</arg>
+<arg>${BEARER_1}</arg>
+<arg>protocol=udp</arg>
+<arg>mbps=40</arg>
+<status status="PASS" start="2026-04-26T16:00:34.444650" elapsed="0.016335"/>
+</kw>
+<kw name="Get Traffic Stats" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.468306" level="INFO">${stats1} = {'ue_id': 1, 'bearer_id': 9, 'protocol': 'udp', 'target_bps': 10000000, 'tx_bps': 154044909, 'rx_bps': 154044909, 'duration': 0.06491613388061523}</msg>
+<var>${stats1}</var>
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.461654" elapsed="0.006652"/>
+</kw>
+<kw name="Get Traffic Stats" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.473328" level="INFO">${stats2} = {'ue_id': 1, 'bearer_id': 1, 'protocol': 'udp', 'target_bps': 20000000, 'tx_bps': 391285251, 'rx_bps': 391285251, 'duration': 0.05111360549926758}</msg>
+<var>${stats2}</var>
+<arg>${UE_1}</arg>
+<arg>${BEARER_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.468306" elapsed="0.005022"/>
+</kw>
+<kw name="Get Traffic Stats" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.478511" level="INFO">${stats3} = {'ue_id': 2, 'bearer_id': 9, 'protocol': 'udp', 'target_bps': 30000000, 'tx_bps': 757979350, 'rx_bps': 757979350, 'duration': 0.039578914642333984}</msg>
+<var>${stats3}</var>
+<arg>${UE_2}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.473863" elapsed="0.004648"/>
+</kw>
+<kw name="Get Traffic Stats" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.484141" level="INFO">${stats4} = {'ue_id': 2, 'bearer_id': 1, 'protocol': 'udp', 'target_bps': 40000000, 'tx_bps': 1468542417, 'rx_bps': 1468542417, 'duration': 0.027237892150878906}</msg>
+<var>${stats4}</var>
+<arg>${UE_2}</arg>
+<arg>${BEARER_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.478511" elapsed="0.005630"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-04-26T16:00:34.484673" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${stats1}[target_bps]</arg>
+<arg>10000000</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.484141" elapsed="0.000532"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-04-26T16:00:34.485218" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${stats2}[target_bps]</arg>
+<arg>20000000</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.484673" elapsed="0.000545"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-04-26T16:00:34.485218" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${stats3}[target_bps]</arg>
+<arg>30000000</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.485218" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-04-26T16:00:34.485789" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${stats4}[target_bps]</arg>
+<arg>40000000</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.485789" elapsed="0.000000"/>
+</kw>
+<doc>Two UEs, each with two bearers, start traffic with different bandwidths.
+Verifies that traffic statistics for each bearer are correct.</doc>
+<tag>bearer</tag>
+<tag>stats</tag>
+<tag>traffic</tag>
+<status status="PASS" start="2026-04-26T16:00:34.344363" elapsed="0.141426"/>
+</test>
+<test id="s1-t11" name="Attach UEs At Boundary IDs" line="125">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:34.486911" elapsed="0.014183"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${MAX_UE}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.501094" elapsed="0.009990"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.511611" elapsed="0.009438"/>
+</kw>
+<kw name="List Ues" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.526583" level="INFO">${ues} = [1, 100]</msg>
+<var>${ues}</var>
+<status status="PASS" start="2026-04-26T16:00:34.521595" elapsed="0.004988"/>
+</kw>
+<kw name="Length Should Be" owner="BuiltIn">
+<msg time="2026-04-26T16:00:34.527121" level="INFO">Length is 2.</msg>
+<arg>${ues}</arg>
+<arg>2</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.526583" elapsed="0.000538"/>
+</kw>
+<doc>UE IDs have a range of (0-100),
+IDs on the edges should attach correctly.</doc>
+<tag>attach</tag>
+<tag>boundary</tag>
+<status status="PASS" start="2026-04-26T16:00:34.486353" elapsed="0.040768"/>
+</test>
+<test id="s1-t12" name="Cannot Attach UEs Outside ID Range" line="134">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:34.528194" elapsed="0.015786"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.549518" level="FAIL">HTTPError: 422 Client Error: Unprocessable Entity for url: http://localhost:8000/ues</msg>
+<arg>${{ ${MIN_UE} - 1 }}</arg>
+<status status="FAIL" start="2026-04-26T16:00:34.544518" elapsed="0.005591">HTTPError: 422 Client Error: Unprocessable Entity for url: http://localhost:8000/ues</status>
+</kw>
+<arg>*HTTPError*</arg>
+<arg>Attach UE</arg>
+<arg>${{ ${MIN_UE} - 1 }}</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.543980" elapsed="0.006129"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.555158" level="FAIL">HTTPError: 422 Client Error: Unprocessable Entity for url: http://localhost:8000/ues</msg>
+<arg>${{ ${MAX_UE} + 1 }}</arg>
+<status status="FAIL" start="2026-04-26T16:00:34.550664" elapsed="0.004494">HTTPError: 422 Client Error: Unprocessable Entity for url: http://localhost:8000/ues</status>
+</kw>
+<arg>*HTTPError*</arg>
+<arg>Attach UE</arg>
+<arg>${{ ${MAX_UE} + 1 }}</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.550109" elapsed="0.005049"/>
+</kw>
+<doc>UE IDs have a range of (0-100), attempting to attach
+IDs outside of the range should return error.</doc>
+<tag>attach</tag>
+<tag>boundary</tag>
+<status status="PASS" start="2026-04-26T16:00:34.527638" elapsed="0.028098"/>
+</test>
+<test id="s1-t13" name="Add Bearer At Boundary IDs" line="141">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:34.556343" elapsed="0.005113"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.561971" elapsed="0.009469"/>
+</kw>
+<if>
+<branch type="IF" condition="${MIN_BEARER} != ${BEARER_DEFAULT}">
+<kw name="Add Bearer" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<arg>${MIN_BEARER}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.571975" elapsed="0.010701"/>
+</kw>
+<status status="PASS" start="2026-04-26T16:00:34.571440" elapsed="0.011236"/>
+</branch>
+<status status="PASS" start="2026-04-26T16:00:34.571440" elapsed="0.011236"/>
+</if>
+<if>
+<branch type="IF" condition="${MAX_BEARER} != ${BEARER_DEFAULT}">
+<kw name="Add Bearer" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<arg>${MAX_BEARER}</arg>
+<status status="NOT RUN" start="2026-04-26T16:00:34.583191" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-04-26T16:00:34.583191" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-04-26T16:00:34.583191" elapsed="0.000000"/>
+</if>
+<kw name="Get Ue" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.589185" level="INFO">${ue} = {'ue_id': 1, 'bearers': {'9': {'bearer_id': 9, 'protocol': None, 'target_bps': None, 'active': False}, '1': {'bearer_id': 1, 'protocol': None, 'target_bps': None, 'active': False}}, 'stats': {}}</msg>
+<var>${ue}</var>
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.583725" elapsed="0.005460"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${ue}[bearers]</arg>
+<arg>${MIN_BEARER}</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.589713" elapsed="0.000000"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${ue}[bearers]</arg>
+<arg>${MAX_BEARER}</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.590241" elapsed="0.000000"/>
+</kw>
+<doc>Bearer IDs have a range of (1-9).
+IDs on the edges should attach correctly.
+If one of the edge bearers is the default one, skips it.</doc>
+<tag>bearer</tag>
+<tag>boundary</tag>
+<status status="PASS" start="2026-04-26T16:00:34.555736" elapsed="0.034505"/>
+</test>
+<test id="s1-t14" name="Cannot Add Bearer Outside ID Range" line="157">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:34.591313" elapsed="0.010418"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.602247" elapsed="0.009942"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Add Bearer" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.618688" level="FAIL">HTTPError: 422 Client Error: Unprocessable Entity for url: http://localhost:8000/ues/1/bearers</msg>
+<arg>${UE_1}</arg>
+<arg>${{ ${MIN_BEARER} - 1 }}</arg>
+<status status="FAIL" start="2026-04-26T16:00:34.612707" elapsed="0.006486">HTTPError: 422 Client Error: Unprocessable Entity for url: http://localhost:8000/ues/1/bearers</status>
+</kw>
+<arg>*HTTPError*</arg>
+<arg>Add Bearer</arg>
+<arg>${UE_1}</arg>
+<arg>${{ ${MIN_BEARER} - 1 }}</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.612707" elapsed="0.006486"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Add Bearer" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.625815" level="FAIL">HTTPError: 422 Client Error: Unprocessable Entity for url: http://localhost:8000/ues/1/bearers</msg>
+<arg>${UE_1}</arg>
+<arg>${{ ${MAX_BEARER} + 1 }}</arg>
+<status status="FAIL" start="2026-04-26T16:00:34.619727" elapsed="0.006613">HTTPError: 422 Client Error: Unprocessable Entity for url: http://localhost:8000/ues/1/bearers</status>
+</kw>
+<arg>*HTTPError*</arg>
+<arg>Add Bearer</arg>
+<arg>${UE_1}</arg>
+<arg>${{ ${MAX_BEARER} + 1 }}</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.619727" elapsed="0.006613"/>
+</kw>
+<doc>Bearer IDs have a range of (1-9), attempting to add
+IDs outside of the range should return error.</doc>
+<tag>bearer</tag>
+<tag>boundary</tag>
+<status status="PASS" start="2026-04-26T16:00:34.590764" elapsed="0.035576"/>
+</test>
+<test id="s1-t15" name="Start And Stop Traffic" line="165">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:34.627200" elapsed="0.012577"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.640293" elapsed="0.010713"/>
 </kw>
 <kw name="Start Traffic" owner="EpcSimulatorLibrary">
 <arg>${UE_1}</arg>
@@ -411,16 +940,151 @@ duration i statystyki nie zmieniają się po STOP.</doc>
 <statistics>
 <total>
 <stat pass="9" fail="0" skip="0">All Tests</stat>
+<arg>mbps=50</arg>
+<status status="PASS" start="2026-04-26T16:00:34.651591" elapsed="0.016210"/>
+</kw>
+<kw name="Stop Traffic" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.678455" level="INFO">${stop_resp} = {'status': 'traffic_stopped', 'ue_id': 1, 'bearer_id': 9}</msg>
+<var>${stop_resp}</var>
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.667801" elapsed="0.010654"/>
+</kw>
+<kw name="Dictionary Should Contain Item" owner="Collections">
+<arg>${stop_resp}</arg>
+<arg>status</arg>
+<arg>traffic_stopped</arg>
+<doc>An item of ``key`` / ``value`` must be found in a ``dictionary``.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.678990" elapsed="0.000000"/>
+</kw>
+<kw name="Get Traffic Stats" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:34.684571" level="INFO">${stats_before} = {'ue_id': 1, 'bearer_id': 9, 'protocol': 'udp', 'target_bps': 50000000, 'tx_bps': 8519120932, 'rx_bps': 8519120932, 'duration': 0.005869150161743164}</msg>
+<var>${stats_before}</var>
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<status status="PASS" start="2026-04-26T16:00:34.678990" elapsed="0.005581"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-26T16:00:35.685345" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-26T16:00:34.685110" elapsed="1.000235"/>
+</kw>
+<kw name="Get Traffic Stats" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:35.692234" level="INFO">${stats_after} = {'ue_id': 1, 'bearer_id': 9, 'protocol': 'udp', 'target_bps': 50000000, 'tx_bps': 8519120932, 'rx_bps': 8519120932, 'duration': 0.005869150161743164}</msg>
+<var>${stats_after}</var>
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<status status="PASS" start="2026-04-26T16:00:35.685762" elapsed="0.006472"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${stats_before}[duration]</arg>
+<arg>${stats_after}[duration]</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-04-26T16:00:35.692893" elapsed="0.000000"/>
+</kw>
+<doc>Traffic can be started and stopped.
+After stopping duration from stats should stop increasing.</doc>
+<tag>traffic</tag>
+<status status="PASS" start="2026-04-26T16:00:34.627200" elapsed="1.066234"/>
+</test>
+<test id="s1-t16" name="Traffic Duration Keeps Increasing" line="178">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:35.693987" elapsed="0.011273"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:35.705765" elapsed="0.009675"/>
+</kw>
+<kw name="Start Traffic" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<arg>protocol=udp</arg>
+<arg>mbps=50</arg>
+<status status="PASS" start="2026-04-26T16:00:35.715988" elapsed="0.015375"/>
+</kw>
+<kw name="Get Traffic Stats" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:35.737786" level="INFO">${stats_before} = {'ue_id': 1, 'bearer_id': 9, 'protocol': 'udp', 'target_bps': 50000000, 'tx_bps': 4507096496, 'rx_bps': 4507096496, 'duration': 0.011093616485595703}</msg>
+<var>${stats_before}</var>
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<status status="PASS" start="2026-04-26T16:00:35.732170" elapsed="0.006173"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-26T16:00:36.739256" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-26T16:00:35.738343" elapsed="1.000913"/>
+</kw>
+<kw name="Get Traffic Stats" owner="EpcSimulatorLibrary">
+<msg time="2026-04-26T16:00:36.746060" level="INFO">${stats_after} = {'ue_id': 1, 'bearer_id': 9, 'protocol': 'udp', 'target_bps': 50000000, 'tx_bps': 98117285, 'rx_bps': 98117285, 'duration': 1.019188404083252}</msg>
+<var>${stats_after}</var>
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<status status="PASS" start="2026-04-26T16:00:36.739256" elapsed="0.006804"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${stats_after}[duration] &gt; ${stats_before}[duration]</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-04-26T16:00:36.746563" elapsed="0.000000"/>
+</kw>
+<kw name="Stop Traffic" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<status status="PASS" start="2026-04-26T16:00:36.747200" elapsed="0.011129"/>
+</kw>
+<doc>Starts traffic and verifies that the duration
+from stats increases over time.</doc>
+<tag>traffic</tag>
+<status status="PASS" start="2026-04-26T16:00:35.693987" elapsed="1.064846"/>
+</test>
+<test id="s1-t17" name="Start Traffic With Speed Out Of Range" line="190">
+<kw name="Reset Simulator" owner="EpcSimulatorLibrary" type="SETUP">
+<status status="PASS" start="2026-04-26T16:00:36.759368" elapsed="0.009409"/>
+</kw>
+<kw name="Attach Ue" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<status status="PASS" start="2026-04-26T16:00:36.768777" elapsed="0.009829"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Start Traffic" owner="EpcSimulatorLibrary">
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<arg>protocol=udp</arg>
+<arg>mbps=101</arg>
+<status status="PASS" start="2026-04-26T16:00:36.779152" elapsed="0.014680"/>
+</kw>
+<msg time="2026-04-26T16:00:36.794347" level="FAIL">Expected error '*HTTPError*' did not occur.</msg>
+<arg>*HTTPError*</arg>
+<arg>Start Traffic</arg>
+<arg>${UE_1}</arg>
+<arg>${BEARER_DEFAULT}</arg>
+<arg>protocol=udp</arg>
+<arg>mbps=101</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="FAIL" start="2026-04-26T16:00:36.778606" elapsed="0.015741">Expected error '*HTTPError*' did not occur.</status>
+</kw>
+<status status="FAIL" start="2026-04-26T16:00:36.759368" elapsed="0.035521">Expected error '*HTTPError*' did not occur.</status>
+</test>
+<doc>EPC Simulator — 4 test cases covering reset, showing traffic stats, attach/detach and adding bearer.</doc>
+<status status="FAIL" start="2026-04-26T16:00:33.857259" elapsed="2.938170"/>
+</suite>
+<statistics>
+<total>
+<stat pass="16" fail="1" skip="0">All Tests</stat>
 </total>
 <tag>
-<stat pass="1" fail="0" skip="0">attach</stat>
-<stat pass="2" fail="0" skip="0">bearer</stat>
-<stat pass="1" fail="0" skip="0">detach</stat>
+<stat pass="4" fail="0" skip="0">attach</stat>
+<stat pass="7" fail="0" skip="0">bearer</stat>
+<stat pass="4" fail="0" skip="0">boundary</stat>
+<stat pass="2" fail="0" skip="0">detach</stat>
 <stat pass="1" fail="0" skip="0">reset</stat>
-<stat pass="1" fail="0" skip="0">stats</stat>
+<stat pass="2" fail="0" skip="0">stats</stat>
+<stat pass="4" fail="0" skip="0">traffic</stat>
 </tag>
 <suite>
 <stat name="Epc-Simulator-Tests" id="s1" pass="9" fail="0" skip="0">Epc-Simulator-Tests</stat>
+<stat name="Epc-Simulator-Tests" id="s1" pass="16" fail="1" skip="0">Epc-Simulator-Tests</stat>
 </suite>
 </statistics>
 <errors>
